@@ -1,0 +1,57 @@
+#!/bin/sh
+#
+# Load ANTSDR DMA module at startup
+#
+
+case "$1" in
+	start)
+		echo "Loading ANTSDR DMA module..."
+		if [ -f /lib/modules/$(uname -r)/kernel/drivers/misc/antsdr_dma/antsdr_dma.ko ]; then
+			# Try modprobe first (preferred method)
+			modprobe antsdr_dma 2>/dev/null
+			if [ $? -eq 0 ]; then
+				echo "ANTSDR DMA module loaded successfully via modprobe"
+			else
+				echo "modprobe failed, trying insmod with force..."
+				# Fallback to insmod with force loading
+				insmod -f /lib/modules/$(uname -r)/kernel/drivers/misc/antsdr_dma/antsdr_dma.ko 2>/dev/null
+				if [ $? -eq 0 ]; then
+					echo "ANTSDR DMA module loaded successfully via insmod (forced)"
+				else
+					echo "Failed to load ANTSDR DMA module - kernel version mismatch"
+					echo "Current kernel: $(uname -r)"
+					echo "Module built for: 6.1.0-23073-gf3da30df6004-dirty"
+				fi
+			fi
+		else
+			echo "ANTSDR DMA module not found, trying alternative path..."
+			if [ -f /lib/modules/$(uname -r)/extra/antsdr_dma.ko ]; then
+				insmod -f /lib/modules/$(uname -r)/extra/antsdr_dma.ko 2>/dev/null
+				if [ $? -eq 0 ]; then
+					echo "ANTSDR DMA module loaded from extra path"
+				else
+					echo "Failed to load ANTSDR DMA module from extra path"
+				fi
+			else
+				echo "ANTSDR DMA module not found in filesystem"
+				echo "Expected locations:"
+				echo "  /lib/modules/$(uname -r)/kernel/drivers/misc/antsdr_dma/antsdr_dma.ko"
+				echo "  /lib/modules/$(uname -r)/extra/antsdr_dma.ko"
+			fi
+		fi
+		;;
+	stop)
+		echo "Unloading ANTSDR DMA module..."
+		rmmod antsdr_dma 2>/dev/null || true
+		;;
+	restart)
+		$0 stop
+		$0 start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+		;;
+esac
+
+exit 0

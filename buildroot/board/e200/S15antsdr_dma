@@ -1,0 +1,64 @@
+#!/bin/sh
+
+#
+# S15antsdr_dma - ANTSDR DMA driver loader
+#
+
+start() {
+    echo -n "Loading ANTSDR DMA driver: "
+    
+    # Check if module file exists
+    if [ ! -f /lib/modules/$(uname -r)/extra/antsdr_dma.ko ]; then
+        echo "Module not found at /lib/modules/$(uname -r)/extra/antsdr_dma.ko"
+        return 1
+    fi
+    
+    # Load the module
+    if modprobe antsdr_dma; then
+        echo "OK"
+        return 0
+    else
+        echo "FAIL"
+        return 1
+    fi
+}
+
+stop() {
+    echo -n "Unloading ANTSDR DMA driver: "
+    
+    # Check if module is loaded
+    if lsmod | grep -q antsdr_dma; then
+        if rmmod antsdr_dma; then
+            echo "OK"
+            return 0
+        else
+            echo "FAIL"
+            return 1
+        fi
+    else
+        echo "Not loaded"
+        return 0
+    fi
+}
+
+restart() {
+    stop
+    start
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart|reload)
+        restart
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+esac
+
+exit $?

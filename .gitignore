@@ -1,0 +1,70 @@
+# Vim swap files
+*.swp
+
+# Object files
+*.o
+*.ko
+*.obj
+*.elf
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+# Shared objects (inc. Windows DLLs)
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+
+# Debug files
+*.dSYM/
+*.su
+
+build/
+.Xil
+antsdr_dma_remote_control
+build_mix/build_sdimg/BOOT.bin
+build_mix/build_sdimg/devicetree.dtb
+build_mix/build_sdimg/uEnv.txt
+hw/xsa_mix/system_top.xsa
+hw/xsa_manual/system_top.xsa
+build_sdimg/uramdisk.image.gz
+build_sdimg/devicetree.dtb
+PC_app/venv/
+PC_app/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg-info
+dist/
+PC_app/build/
+PC_app/.pytest_cache/
+PC_app/.mypy_cache/
+PC_app/.coverage
+PC_app/.tox/
+PC_app/.vscode/
+PC_app/.idea/
+PC_app/.DS_Store
+PC_app/.vscode-test/
+PC_app/.ropeproject/
+PC_app/.ipynb_checkpoints/
+build_sdimg/
+
+*.log
+Frame_debug/*
